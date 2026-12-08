@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Pengaturan halaman dan metadata untuk mesin pencari serta media sosial. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portofolio Ranu Parahita Bagaskara yang menampilkan profil, layanan desain UI/UX dan pengembangan web, serta karya website responsif.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#667FAB">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Portofolio Ranu Parahita Bagaskara | Desain UI/UX dan Web">
+    <meta property="og:description" content="Kenali Ranu Parahita Bagaskara, layanan desain UI/UX dan pengembangan web, serta proyek-proyek portofolionya.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Portofolio Ranu Parahita Bagaskara">
+    <meta name="twitter:description" content="Profil, layanan desain UI/UX dan pengembangan web, serta karya website responsif.">
+    <link rel="stylesheet" href="CSS/Style-Portfolio-2.css">
+    <link rel="stylesheet" href="External-media/font_awesome/css/all.min.css">
+    <title>Portofolio Ranu Parahita Bagaskara | Desain UI/UX dan Web</title>
+</head>
+<body>
+  <!-- Overlay tampil sampai gambar dan background selesai dimuat. -->
+  <div id="media-loader" class="media-loader" role="status" aria-live="polite">
+    <div class="media-loader-spinner" aria-hidden="true"></div>
+    <p>Memuat media...</p>
+  </div>
+  <!-- Navigasi utama; teks disembunyikan dan ikon ditampilkan pada layar ponsel. -->
+  <nav id="nav-bar">
+    <div class="nav-brand">
+      <div class="nav-logo has-bg">
+        
+      </div>
+      <div class="brand-title">
+        <h1>Bagaskara</h1>
+      </div>
+    </div>
+    <div class="nav-list">
+        <ul>
+          <li><a href="#main-hero" aria-label="Home"><i class="fas fa-home" aria-hidden="true"></i><span>HOME</span></a></li>
+          <li><a href="#about" aria-label="About"><i class="fas fa-user" aria-hidden="true"></i><span>ABOUT</span></a></li>
+          <li><a href="#service" aria-label="Service"><i class="fas fa-briefcase" aria-hidden="true"></i><span>SERVICE</span></a></li>
+          <li><a href="#portfolio" aria-label="Portfolio"><i class="fas fa-images" aria-hidden="true"></i><span>PORTFOLIO</span></a></li>
+        </ul>
+    </div>
+  </nav>
+  <!-- BAGIAN HOME/MAIN-HERO: profil singkat dan sambutan pengunjung. -->
+  <section id="main-hero" class="has-bg">
+    <div class="sambutan">
+      <img src="Multimedia/Logo_PP.jpg" alt="Foto profil Ranu Parahita Bagaskara">
+      <h2 class="sambutan-user"><span class="underline-center">HALO!</span> <span class="underline-center">SELAMAT</span> <span class="underline-center">DATANG</span> <span class="underline-center">DI</span> <span class="underline-center">WEBSITE</span> <span class="underline-center">SAYA</span></h2>
+      <p class="sub-sambutan">Ini adalah website yang dibuat sebagai portofolio kedua saya sebagai desainer UI/UX dan pengembang web pemula.</p>
+      <br>
+      <a href="https://wa.me/6281226766485" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> | Chat Developer</a>
+    </div>
+  </section>
+  <br>
+  <!-- BAGIAN ABOUT: profil, catatan, dan pengenalan HTML/CSS. -->
+  <section id="about">
+    <br><br>
+    <h2 class="judul-bagian"><span class="underline-center">ABOUT</span></h2>
+    <p class="sub-judul-bagian">Profil dan perjalanan belajar saya</p>
+    <br>
+    <div class="about-container">
+      <div class="box-about box-1">
+        <div class="box-content box-about-1 has-bg"></div>
+        <div class="box-content box-about-2">
+          <h3>Tentang Saya</h3>
+          <div class="mobile-expandable" id="about-profile-text">
+            <p>Saya Ranu Parahita Bagaskara, pembuat website ini. Saya adalah murid kelas 9 SMP berusia 15 tahun yang membuat portofolio ini sebagai nilai tambah untuk melanjutkan pendidikan ke SMK negeri. Saat ini, saya masih fokus mempelajari desain dan pengembangan website menggunakan HTML dan CSS. Saya belum mendalami JavaScript maupun bahasa pemrograman backend. Saya memilih pembuatan website sebagai langkah awal untuk belajar bidang teknologi karena cocok untuk pemula dan dapat dilakukan dengan perangkat yang tersedia. Saya berharap keterampilan ini dapat berkembang dan menghasilkan manfaat di masa depan.</p>
+          </div>
+          <button class="read-more-button" type="button" data-target="about-profile-text" aria-expanded="false" aria-controls="about-profile-text">Baca Selengkapnya</button>
+        </div>
+      </div>
+      <div class="box-about box-2">
+        <div class="image-content-box-2">
+          <img src="Multimedia/screenshot-1.png" alt="Tangkapan layar proyek website pertama">
+          <img src="Multimedia/screenshot-2.png" alt="Tangkapan layar proyek website kedua">
+        </div>
+        <div class="content-box-2">
+          <h3>Catatan</h3>
+          <div class="mobile-expandable" id="about-notes-text">
+            <ul>
+              <li>Arahkan kursor ke logo Bagaskara untuk menampilkan foto pembuat website ini.</li>
+              <li>Tampilan dan isi website dapat berubah seiring bertambahnya pengalaman saya.</li>
+              <li>Website ini menggunakan JavaScript murni untuk preloader media dan tombol baca selengkapnya.</li>
+            </ul>
+          </div>
+          <button class="read-more-button" type="button" data-target="about-notes-text" aria-expanded="false" aria-controls="about-notes-text">Baca Selengkapnya</button>
+        </div>
+      </div>
+      <div class="box-about box-3">
+        <div class="about-html">
+          <h3>Kemampuan HTML</h3>
+          <div class="mobile-expandable" id="about-html-text">
+            <ul>
+              <li>Menyusun halaman dengan elemen semantik seperti <code>nav</code>, <code>section</code>, dan <code>footer</code>.</li>
+              <li>Mengatur hierarki judul, paragraf, daftar, tautan, dan gambar dengan teks alternatif.</li>
+              <li>Menambahkan metadata dasar untuk deskripsi dan pratinjau halaman.</li>
+            </ul>
+          </div>
+          <button class="read-more-button" type="button" data-target="about-html-text" aria-expanded="false" aria-controls="about-html-text">Baca Selengkapnya</button>
+        </div>
+        <div class="about-css">
+          <h3>Kemampuan CSS</h3>
+          <div class="mobile-expandable" id="about-css-text">
+            <ul>
+              <li>Menyusun tata letak dengan Flexbox dan CSS Grid.</li>
+              <li>Membuat tampilan responsif dengan media queries untuk ponsel, tablet, dan desktop.</li>
+              <li>Mengatur warna, tipografi, jarak, serta transisi sederhana.</li>
+            </ul>
+          </div>
+          <button class="read-more-button" type="button" data-target="about-css-text" aria-expanded="false" aria-controls="about-css-text">Baca Selengkapnya</button>
+        </div>
+      </div>
+      <div class="box-about box-4">
+        <h3>Awal Mula Hobi</h3>
+        <div class="mobile-expandable" id="about-hobby-text">
+          <p>Saya mulai menyukai pembuatan website selama libur sekolah dua minggu. Pada awalnya saya tidak memiliki kegiatan khusus, lalu saya mencari aktivitas yang bermanfaat dan mengenal pemrograman melalui teman saya. Saya awalnya mengira coding hanya berkaitan dengan peretasan, tetapi ternyata juga mencakup pembuatan tampilan dan fungsi yang berguna bagi pengguna.</p>
+          <p>Karena suka mendesain dan perangkat yang tersedia hanya memadai untuk membuat website, saya memulai belajar melalui YouTube. Setelah memperoleh dasar-dasar HTML dan CSS, saya mengikuti kursus daring gratis dan berhasil menyelesaikan ujian sehingga memperoleh sertifikat. Meskipun masih banyak materi yang belum saya kuasai, pengalaman tersebut menjadi motivasi untuk terus belajar.</p>
+        </div>
+        <button class="read-more-button" type="button" data-target="about-hobby-text" aria-expanded="false" aria-controls="about-hobby-text">Baca Selengkapnya</button>
+      </div>
+    </div>
+  </section>
+  <br><br>
+  <!-- BAGIAN SERVICE: daftar layanan yang ditampilkan dalam kartu. -->
+  <section id="service">
+    <br>
+    <h2 class="judul-bagian"><span class="underline-center">SERVICE</span></h2>
+    <p class="sub-judul-bagian">Layanan yang sesuai dengan kemampuan saya saat ini</p>
+    <div class="container-service">
+      <div class="box-service">
+        <div class="fa-container">
+          <i class="fa-solid fa-paint-brush"></i>
+        </div>
+        <h3>Desain UI/UX Website</h3>
+        <p>Membuat rancangan tampilan website yang sederhana, konsisten, dan mudah digunakan dengan HTML serta CSS.</p>
+      </div>
+      <div class="box-service">
+        <div class="fa-container">
+          <i class="fa-solid fa-code"></i>
+        </div>
+        <h3>Pembuatan Website Dasar</h3>
+        <p>Merancang halaman website statis yang terstruktur menggunakan HTML dan CSS dengan tampilan yang rapi.</p>
+      </div>
+      <div class="box-service">
+        <div class="fa-container">
+          <i class="fa-solid fa-mobile-alt"></i>
+        </div>
+        <h3>Desain Responsif</h3>
+        <p>Menyesuaikan tata letak website agar tetap nyaman dilihat pada perangkat desktop, tablet, maupun ponsel.</p>
+      </div>
+      <div class="box-service">
+        <div class="fa-container">
+          <i class="fa-solid fa-search"></i>
+        </div>
+        <h3>Pembenahan HTML dan CSS</h3>
+        <p>Memperbaiki struktur HTML, kesalahan tata letak, penulisan teks, serta tampilan CSS pada website sederhana.</p>
+      </div>
+    </div>
+  </section>
+  <br><br>
+  <!-- BAGIAN PORTFOLIO: contoh website beserta deskripsi dan tautannya. -->
+  <section id="portfolio">
+    <br>
+    <h2 class="judul-bagian"><span class="underline-center">PORTFOLIO</span></h2>
+    <p class="sub-judul-bagian">Beberapa proyek portofolio yang telah saya buat</p>
+    <div class="portfolio-container">
+      <!-- Kartu portfolio pertama. -->
+      <div class="portfolio-card">
+        <div class="image-portfolio">
+          <img src="Multimedia/screenshot-portfolio-1.png" alt="Tampilan halaman utama Portofolio 1 karya Ranu Parahita Bagaskara">
+          <a href="Portfolio-1.html" class="link-portfolio">Kunjungi Website</a>
+        </div>
+        <div class="portfolio-content">
+          <h3 class="portfolio-content-title">Portofolio 1</h3>
+          <div class="mobile-expandable" id="portfolio-content-1">
+            <p class="portfolio-content-subtitle">Ini adalah halaman portofolio yang memiliki tampilan mirip dengan website yang Anda kunjungi saat ini. Versi pertama ini dilengkapi fitur sambutan sederhana menggunakan JavaScript. Website ini mencakup bagian Beranda, Tentang, Portofolio, dan Kontak, serta menjadi proyek pertama saya dalam desain UI/UX dan pengembangan website.</p>
+          </div>
+          <button class="read-more-button" type="button" data-target="portfolio-content-1" aria-expanded="false" aria-controls="portfolio-content-1">Baca Selengkapnya</button>
+        </div>
+        <div class="portfolio-description">
+          <h3>Deskripsi Web</h3>
+          <div class="mobile-expandable" id="portfolio-description-1">
+            <ul>
+              <li>Berisi informasi tentang pembuat website ketika pertama kali membuat portofolio.</li>
+              <li>Memiliki bagian Beranda, Tentang, Portofolio, dan Kontak.</li>
+              <li>Merupakan hasil pembelajaran dari YouTube sebelum memperoleh sertifikat.</li>
+              <li>Memiliki fitur sapaan sederhana yang menerima nama pengguna melalui JavaScript.</li>
+            </ul>
+          </div>
+          <button class="read-more-button" type="button" data-target="portfolio-description-1" aria-expanded="false" aria-controls="portfolio-description-1">Baca Selengkapnya</button>
+        </div>
+      </div>
+      <!-- Kartu portfolio kedua. -->
+      <div class="portfolio-card">
+        <div class="image-portfolio">
+          <img src="Multimedia/screenshot-form-login.png" alt="Tampilan form login pada proyek Portofolio 1">
+          <a href="Form-login.html" class="link-portfolio">Kunjungi Website</a>
+        </div>
+        <div class="portfolio-content">
+          <h3 class="portfolio-content-title">Form Login Portofolio 1</h3>
+          <div class="mobile-expandable" id="portfolio-content-2">
+            <p class="portfolio-content-subtitle">Ini adalah halaman login dari Portofolio 1. Halaman ini menggunakan JavaScript untuk mengubah tampilan antara formulir login dan formulir pendaftaran dengan animasi halus tanpa memuat ulang halaman. Terdapat dua bagian utama, yaitu formulir untuk login atau pembuatan akun serta informasi profil perusahaan fiktif yang digunakan sebagai bahan portofolio.</p>
+          </div>
+          <button class="read-more-button" type="button" data-target="portfolio-content-2" aria-expanded="false" aria-controls="portfolio-content-2">Baca Selengkapnya</button>
+        </div>
+        <div class="portfolio-description">
+          <h3>Deskripsi Web</h3>
+          <div class="mobile-expandable" id="portfolio-description-2">
+            <ul>
+              <li>Memungkinkan perpindahan dari halaman login ke halaman pendaftaran dengan animasi halus menggunakan JavaScript.</li>
+              <li>Memiliki bagian utama untuk login atau pembuatan akun serta bagian About untuk informasi perusahaan fiktif.</li>
+              <li>Menggunakan JavaScript untuk meningkatkan interaksi halaman.</li>
+            </ul>
+          </div>
+          <button class="read-more-button" type="button" data-target="portfolio-description-2" aria-expanded="false" aria-controls="portfolio-description-2">Baca Selengkapnya</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <br><br><br>
+  <!-- FOOTER: logo perusahaan, kontak, dan informasi pemilik website. -->
+  <footer id="footer-container">
+    <div class="footer-image footer-box has-bg">
+
+    </div>
+    <div class="footer-contacts footer-box">
+      <div class="footer-contacts-box">
+        <ul>
+          <li><i class="fab fa-facebook"></i><a href="https://www.facebook.com/?locale=id_ID"> | <span class="underline-center">www.facebook.com</span></a></li>
+          <li><i class="fab fa-whatsapp"></i><a href="https://wa.me/6281226766485" target="_blank" rel="noopener noreferrer"> | <span class="underline-center">+62 812-2676-6485</span></a></li>
+          <li><i class="fab fa-github"></i><a href="https://github.com/settings/profile"> | <span class="underline-center">www.github.com</span></a></li>
+          <li><i class="fab fa-youtube"></i><a href="https://www.youtube.com/@Manusiablommonetisasi"> | <span class="underline-center">www.youtube.com</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-content footer-box">
+      <div class="footer-content-box">
+        <p>&copy; 2026 - Ranu Parahita Bagaskara</p>
+        <p>Jl. Srikaya Raya No. 15</p>
+        <p>Parungpanjang, Jawa Barat</p>
+        <i class="fab fa-facebook"></i>
+        <i class="fab fa-whatsapp"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-youtube"></i>
+      </div>
+    </div>
+  </footer>
+  <!-- Script loader dimuat setelah HTML selesai diproses browser. -->
+  <script src="Javascript/Script-Portfolio-2.js" defer></script>
+</body>
+</html>

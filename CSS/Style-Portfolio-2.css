@@ -1,0 +1,974 @@
+/* Variabel warna utama agar palet desain konsisten di seluruh halaman. */
+:root{ 
+    --warna-dasar: #334B75;
+    --warna-background: #fcf8e5;
+    --warna-1: #FFF5CA;
+    --warna-2: #FF7153;
+    --warna-3: #667FAB;
+    --warna-4: #80663A;
+}
+/* Reset sederhana untuk ukuran elemen dan jarak bawaan browser. */
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body{
+    overflow-x: hidden;
+}
+.read-more-button{
+    display: none;
+}
+/* Lapisan loading menutupi halaman selama media sedang disiapkan. */
+.media-loader{
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background-color: var(--warna-background);
+    color: var(--warna-dasar);
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+.media-loader.is-hidden{
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.media-loader-spinner{
+    width: 48px;
+    height: 48px;
+    border: 5px solid var(--warna-1);
+    border-top-color: var(--warna-2);
+    border-right-color: var(--warna-dasar);
+    border-radius: 50%;
+    animation: media-loader-spin 0.8s linear infinite;
+}
+.media-loader p{
+    font-weight: 600;
+}
+@keyframes media-loader-spin{
+    to{ transform: rotate(360deg); }
+}
+/* Pengaturan tipografi dasar dan navigasi halus ke bagian halaman. */
+html{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+/* Navigasi sticky di bagian atas halaman. */
+#nav-bar{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    height: 60px;
+    background-color: var(--warna-3);
+    display: grid;
+    grid-template-columns: 2fr 50%;
+}
+.nav-brand{   
+    height: 60px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.nav-logo{
+    background-image:url(../Multimedia/Logo-Company.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin: 10px 5px 10px 10px;
+    transition: background-image 1.5s ease;
+}
+.nav-logo:hover{
+    background-image: url(../Multimedia/Logo_PP.jpg);  
+}
+.brand-title{
+    font-size: 95%;
+    color: var(--warna-1);
+}
+.nav-list{
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+}
+.nav-list ul{
+    display: flex;
+    flex-direction: row;
+    list-style-type: none;
+    justify-content: flex-end;
+    align-items: center;
+    height: 54px;
+    padding: 0;
+    margin: 0;
+}
+.nav-list ul li a{
+    color: var(--warna-1);
+    background-color: var(--warna-3);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    height: 60px;
+    padding: 8px 16px;
+    transition: all 0.5s ease;
+}
+.nav-list ul li a i{
+    display: none;
+}
+.nav-list ul li a:hover{
+    color: var(--warna-3);
+    background-color: var(--warna-1);
+}
+/* Hero menggunakan gambar latar dan konten sambutan di tengah. */
+#main-hero{
+    width: 100%;
+    height: 100vh;
+    background-image: url(../Multimedia/Background_website_6.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    display: block;
+    padding: 45px 50px 40px 50px;
+}
+.sambutan{
+    width: 50%;
+    text-align: center;
+    color: var(--warna-1);
+    margin: auto;
+    padding: 20px;
+}
+.sambutan-user{
+    padding: 6px 3px 6px 3px;
+    border-radius: 10px;
+    background-color: var(--warna-dasar);
+}
+.sub-sambutan{
+    max-width: 520px;
+    margin: 0 auto;
+}
+/* Efek garis bawah dipakai pada judul sambutan dan judul bagian. */
+.underline-center{
+    position: relative;
+    display: inline-block;
+}
+.underline-center::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: center;
+    animation: underline-center-out 0.25s ease forwards;
+}
+.underline-center:hover::after{
+    animation: underline-center-in 0.25s ease forwards;
+}
+.sambutan img{
+    margin-top: 120px;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+}
+.sambutan a{
+    text-decoration: none;
+    font-size: 14px;
+    background-color: var(--warna-dasar);
+    color: var(--warna-1);
+    padding: 8px 16px;
+    border-radius: 10px;
+    transition: all 0.4s;
+}
+.sambutan a:hover{
+    background-color: var(--warna-1);
+    color: var(--warna-dasar);
+    transition: all 0.4s;
+}
+/* Bagian About */
+#about{
+    width: 95%;
+    margin: 50px auto 0;
+    scroll-margin-top: 80px;
+    background-color: var(--warna-background);
+    border-radius: 15px;
+    padding: 15px;
+}
+.judul-bagian{
+    color: var(--warna-dasar);
+    font-size: 35px;
+    margin-bottom: 2px;
+    text-align: center;
+}
+.sub-judul-bagian{
+    color: var(--warna-dasar);
+    font-size: 110%;
+    margin-bottom: 8px;
+    text-align: center;
+}
+.about-container{
+    display: flex;
+    flex-wrap: wrap;
+}
+.box-about{
+    background-color: var(--warna-3);
+    color: var(--warna-1);
+    min-height: 300px;
+    border-radius: 15px;
+    margin: 7px;
+}
+.box-1{
+    width: 66%;
+    padding: 20px 25px 20px 25px;
+    display: flex;
+}
+.box-content{
+    width: 250px;
+    height: 250px;
+    margin: 4px;
+}
+.box-about-1{
+    border-radius: 10px;
+    background-image: url(../Multimedia/Logo_PP.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.box-about-2{
+    flex: 1;
+    width: auto;
+    height: auto;
+    margin-left: 8px;
+}
+.box-about-2 h3{
+    font-size: 28px;
+}
+.box-about-2 p{
+    text-align: justify;
+}
+.box-2{
+    width: 31.7%;
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    align-items: start;
+    padding: 20px;
+}
+.box-2 img{
+    width: 140px;
+    height: 100px;
+    margin: 6px 4px 40px 0;
+    border-radius: 5px;
+}
+.box-2 .content-box-2 ul{
+    margin-left: 0;
+    font-size: 95%;
+}
+.box-3{
+    width: 48.8%;
+    padding: 20px;
+    display: flex;
+}
+.box-3 .about-html, .about-css{
+    width: 48%;
+    height: auto;
+    margin: 8px;
+    overflow: visible;
+}
+.box-3 h3{
+    font-size: 26px;
+    margin-bottom: 3px;
+}
+.box-3 ul{
+    padding-left: 20px;
+}
+.box-4 {
+    width: 48.8%;
+    padding: 15px;
+    text-align: justify;
+}
+.box-4 h3{
+    font-size: 26px;
+}
+.box-4 p{
+    font-size: 95%;
+}
+/* Bagian Service */
+#service{
+    width: 95%;
+    margin: 50px auto 0;
+    scroll-margin-top: 80px;
+    background-color: var(--warna-background);
+    border-radius: 15px;
+    padding: 15px;
+}
+.container-service{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-evenly;
+    width: 96%;
+    margin: auto;
+}
+.box-service{
+    width: 250px;
+    min-height: 250px;
+    height: auto;
+    background-color: var(--warna-3);
+    color: var(--warna-1);
+    border-radius: 15px;
+    margin: 7px;
+    text-align: center;
+    padding: 35px 10px 5px 10px;
+}
+.fa-container{
+    width: 65px;
+    height: 65px;
+    background-color: var(--warna-2);
+    margin: auto;
+    padding: 15px 8px 5px 8px;
+    border-radius: 6px;
+    
+}
+.box-service .fa-container .fa-solid{
+    font-size: 35px;
+}
+.box-service h3{
+    font-size: 24px;
+    margin-top: 10px;
+}
+.box-service p{
+    font-size: 80%;
+}
+/* Bagian Portfolio */
+#portfolio{
+    width: 95%;
+    margin: 50px auto 0;
+    scroll-margin-top: 80px;
+    background-color: var(--warna-background);
+    border-radius: 15px;
+    padding: 15px; 
+}
+.portfolio-container{
+    display: block;
+    padding: 20px;
+    max-height: 430px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--warna-3) var(--warna-1);
+}
+.portfolio-card{
+    width: 94%;
+    min-height: 300px;
+    height: auto;
+    border-radius: 15px;
+    margin: 25px auto;
+    padding: 20px;
+    background-color: var(--warna-3);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+.image-portfolio{
+    width: 32%;
+    height: auto;
+    border-radius: 10px;
+    padding: 8px 5px 14px 7px;
+    background-color: var(--warna-1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.image-portfolio img{
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    aspect-ratio: 334 / 187;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    object-fit: cover;
+}
+.link-portfolio{
+    display: inline-block;
+    align-self: center;
+    margin: 0 0 4px;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    color: var(--warna-1);
+    background-color: var(--warna-dasar);
+    transition: all 0.8s;
+}
+.link-portfolio:hover{
+    color: var(--warna-dasar);
+    background-color: var(--warna-1);
+    border: 1px solid var(--warna-dasar);
+    transition: all 0.8s;
+}
+.portfolio-content{
+    width: 32%;
+    height: auto;
+    text-align: justify;
+    color: var(--warna-1);
+    overflow: visible;
+}
+.portfolio-content h3{
+    font-size: 28px;
+}
+.portfolio-description{
+    width: 32%;
+    height: auto;
+    color: var(--warna-1);
+    overflow: visible;
+}
+.portfolio-description h3{
+    font-size: 28px;
+}
+.content-box-2 ul, .portfolio-description ul{
+    margin-left: 0;
+    padding-left: 20px;
+}
+.content-box-2 li, .portfolio-description li{
+    margin-bottom: 8px;
+}
+/* Footer berisi identitas, tautan kontak, dan informasi pemilik. */
+#footer-container{
+    width: 100%;
+    height: 150px;
+    padding: 10px;
+    background-color: var(--warna-3);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    justify-content: space-evenly;
+}
+.footer-box{
+    color: var(--warna-1);
+    width: 100px;
+    /* height: 100px; */
+}
+.footer-image{
+    border-radius: 50%;
+    width: 105px;
+    height: 105px;
+    margin: auto 10px;
+    background-image: url(../Multimedia/Logo-Company.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.footer-contacts{
+    width: 400px;
+    margin: auto 0;
+    display: flex;
+    justify-content: flex-end;
+}
+.footer-contacts ul, .footer-contacts a{
+    text-decoration: none;
+    list-style-type: none;
+    color: var(--warna-1);
+}
+.footer-contacts li{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 0;
+}
+.footer-contacts li > i{
+    width: 18px;
+    flex: 0 0 18px;
+    text-align: center;
+}
+.footer-contacts li a{
+    text-align: left;
+}
+.footer-content{
+    width: 400px;
+    margin: auto 0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Animasi garis bawah saat pointer diarahkan ke judul. */
+@keyframes underline-center-in{
+    0%{
+        transform: scaleX(0);
+        opacity: 0;
+    }
+    100%{
+        transform: scaleX(1);
+        opacity: 1;
+    }
+}
+@keyframes underline-center-out{
+    0%{
+        transform: scaleX(1);
+        opacity: 1;
+    }
+    100%{
+        transform: scaleX(0);
+        opacity: 0;
+    }
+}
+
+/* Laptop kecil: rapikan lebar kartu dan kolom agar tetap proporsional. */
+@media (min-width: 1024px) and (max-width: 1280px){
+    .box-1{
+        width: 58%;
+    }
+    .box-2{
+        width: 39%;
+        grid-template-columns: minmax(110px, 42%) 1fr;
+        padding: 16px;
+    }
+    .box-2 img{
+        width: 100%;
+        height: auto;
+        margin: 6px 4px 18px 0;
+    }
+    .box-3, .box-4{
+        width: calc(50% - 14px);
+    }
+    .portfolio-card{
+        width: 98%;
+    }
+    .image-portfolio img{
+        width: 100%;
+        height: auto;
+        aspect-ratio: 334 / 187;
+    }
+    .link-portfolio{
+        display: inline-block;
+        margin: 5px 0 0;
+    }
+    .footer-contacts, .footer-content{
+        width: 100%;
+    }
+}
+
+/* Tablet: susun About dalam dua kolom; konten panjang dapat digulir. */
+@media (min-width: 768px) and (max-width: 1023px){
+    #nav-bar{
+        grid-template-columns: 1fr 1fr;
+    }
+    #main-hero{
+        min-height: 680px;
+        height: auto;
+        padding: 40px 24px;
+        background-attachment: scroll;
+    }
+    .sambutan{
+        width: min(80%, 620px);
+    }
+    .sambutan img{
+        margin-top: 80px;
+    }
+    .about-container{
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        align-items: start;
+    }
+    .box-about{
+        width: auto;
+        height: auto;
+        min-height: 0;
+        margin: 0;
+        overflow: visible;
+    }
+    .box-1{
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px;
+    }
+    .box-1 .box-about-1{
+        flex: 0 0 76px;
+        width: 76px;
+        height: 76px;
+        margin: 4px 0;
+    }
+    .box-1 .box-about-2{
+        width: auto;
+        height: auto;
+        margin: 0;
+        overflow: visible;
+    }
+    .box-1 .box-about-2 h3{
+        font-size: 22px;
+    }
+    .box-2{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+    }
+    .box-2 .image-content-box-2{
+        display: flex;
+        gap: 8px;
+        width: 100%;
+    }
+    .box-2 img{
+        width: calc(50% - 4px);
+        height: auto;
+        margin: 0;
+        aspect-ratio: 1.4 / 1;
+        object-fit: cover;
+    }
+    .box-2 .content-box-2 ul{
+        max-height: none;
+        overflow: visible;
+    }
+    .box-3, .box-4{
+        width: auto;
+    }
+    .box-3{
+        gap: 8px;
+        padding: 12px 8px;
+    }
+    .box-3 .about-html, .box-3 .about-css{
+        width: calc(50% - 12px);
+        height: auto;
+        margin: 4px;
+        overflow: visible;
+    }
+    .box-3 h3, .box-4 h3{
+        font-size: 21px;
+    }
+    .box-4{
+        padding: 14px;
+    }
+    .box-service{
+        width: calc(50% - 20px);
+    }
+    .portfolio-container{
+        max-height: 490px;
+        padding: 12px;
+    }
+    .portfolio-card{
+        width: 100%;
+        height: auto;
+        padding: 14px;
+    }
+    .image-portfolio img{
+        width: 100%;
+        height: auto;
+        aspect-ratio: 334 / 187;
+    }
+    .link-portfolio{
+        display: inline-block;
+        margin: 5px 0 0;
+    }
+    .portfolio-content h3, .portfolio-description h3{
+        font-size: 23px;
+    }
+    #footer-container{
+        grid-template-columns: 1fr 1fr 1fr;
+        height: auto;
+        min-height: 150px;
+    }
+    .footer-contacts, .footer-content{
+        width: 100%;
+    }
+}
+
+/* Ponsel: gunakan navbar ikon dan tata letak satu kolom. */
+@media (max-width: 767px){
+    .read-more-button{
+        display: none;
+        margin: 8px 0 0;
+        padding: 7px 10px;
+        border: 1px solid var(--warna-1);
+        border-radius: 8px;
+        background: var(--warna-dasar);
+        color: var(--warna-1);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    .read-more-button.is-visible{
+        display: inline-block;
+    }
+    .mobile-expandable{
+        max-height: 110px;
+        overflow: hidden;
+    }
+    .mobile-expandable.is-expanded{
+        max-height: none;
+        overflow: visible;
+    }
+    #nav-bar{
+        height: 56px;
+        grid-template-columns: 1fr 1fr;
+    }
+    .nav-brand{
+        height: 56px;
+    }
+    .nav-logo{
+        width: 42px;
+        height: 42px;
+    }
+    .brand-title{
+        font-size: 80%;
+    }
+    .nav-list ul{
+        width: 100%;
+        height: 56px;
+        justify-content: flex-end;
+    }
+    .nav-list ul li{
+        flex: 1;
+    }
+    .nav-list ul li a{
+        justify-content: center;
+        height: 56px;
+        padding: 8px 5px;
+    }
+    .nav-list ul li a span{
+        display: none;
+    }
+    .nav-list ul li a i{
+        display: inline-block;
+        font-size: 18px;
+    }
+    #main-hero{
+        min-height: 620px;
+        height: auto;
+        padding: 35px 16px;
+        background-attachment: scroll;
+    }
+    .sambutan{
+        width: 100%;
+        padding: 12px;
+    }
+    .sambutan img{
+        width: 110px;
+        height: 110px;
+        margin-top: 65px;
+    }
+    .sambutan-user{
+        font-size: clamp(20px, 6vw, 30px);
+    }
+    #about, #service, #portfolio{
+        width: calc(100% - 20px);
+        padding: 12px;
+    }
+    #about, #service{
+        margin-top: 25px;
+    }
+    .judul-bagian{
+        font-size: 29px;
+    }
+    .sub-judul-bagian{
+        font-size: 98%;
+    }
+    .about-container{
+        display: flex;
+        flex-direction: column;
+    }
+    .box-about{
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        margin: 7px 0;
+    }
+    .box-1{
+        padding: 16px;
+        flex-direction: column;
+    }
+    .box-content{
+        width: 100%;
+        height: auto;
+        margin: 4px 0;
+    }
+    .box-about-1{
+        width: 110px;
+        height: 110px;
+        align-self: center;
+    }
+    .box-about-2{
+        width: 100%;
+        height: auto;
+        margin: 8px 0 0;
+    }
+    .box-about-2 h3{
+        font-size: 24px;
+    }
+    .box-2{
+        display: flex;
+        flex-direction: column;
+        padding: 16px;
+    }
+    .image-content-box-2{
+        display: flex;
+        gap: 8px;
+        width: 100%;
+    }
+    .box-2 img{
+        width: calc(50% - 4px);
+        height: auto;
+        margin: 0 0 14px;
+        aspect-ratio: 1.4 / 1;
+        object-fit: cover;
+    }
+    .box-2 .content-box-2 ul{
+        margin-left: 0;
+    }
+    .box-3{
+        display: flex;
+        flex-direction: column;
+        padding: 16px;
+    }
+    .box-3 .about-html, .box-3 .about-css{
+        width: 100%;
+        height: auto;
+        margin: 0 0 14px;
+        overflow: visible;
+    }
+    .box-4{
+        padding: 16px;
+    }
+    .box-3 h3, .box-4 h3{
+        font-size: 23px;
+    }
+    .container-service{
+        width: 100%;
+    }
+    .box-service{
+        width: 100%;
+        height: auto;
+        min-height: 220px;
+        padding: 28px 16px 18px;
+    }
+    #portfolio{
+        margin-top: 25px;
+    }
+    .portfolio-container{
+        max-height: none;
+        padding: 8px 4px 14px;
+        overflow: visible;
+    }
+    .portfolio-card{
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        margin: 10px auto;
+        padding: 12px;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .image-portfolio, .portfolio-content, .portfolio-description{
+        width: 100%;
+    }
+    .image-portfolio{
+        flex: 0 0 auto;
+        height: auto;
+        padding: 8px;
+    }
+    .image-portfolio img{
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-bottom: 8px;
+        aspect-ratio: 2.3 / 1;
+        object-fit: cover;
+    }
+    .link-portfolio{
+        display: inline-block;
+        margin: 0 0 4px;
+    }
+    .portfolio-content, .portfolio-description{
+        flex: 0 0 auto;
+        min-height: 84px;
+        height: auto;
+        overflow: visible;
+    }
+    .portfolio-content .mobile-expandable,
+    .portfolio-description .mobile-expandable{
+        max-height: 84px;
+    }
+    .portfolio-content h3, .portfolio-description h3{
+        font-size: 20px;
+    }
+    #footer-container{
+        height: auto;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        justify-items: center;
+        padding: 20px 14px;
+    }
+    .footer-box, .footer-contacts, .footer-content{
+        width: 100%;
+        margin: 0;
+        justify-content: center;
+        text-align: center;
+    }
+    .footer-image{
+        width: 105px;
+        height: 105px;
+        margin: 0 auto;
+    }
+}
+
+/* Ponsel kecil: kurangi padding dan sesuaikan ukuran elemen. */
+@media (max-width: 400px){
+    #nav-bar{
+        grid-template-columns: 0.9fr 1.1fr;
+    }
+    .brand-title{
+        font-size: 68%;
+    }
+    .nav-logo{
+        width: 36px;
+        height: 36px;
+        margin-left: 7px;
+    }
+    .nav-list ul li a i{
+        font-size: 16px;
+    }
+    #main-hero{
+        min-height: 570px;
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+    .sambutan img{
+        width: 95px;
+        height: 95px;
+        margin-top: 55px;
+    }
+    .sambutan a{
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+    #about, #service, #portfolio{
+        width: calc(100% - 12px);
+        padding: 9px;
+    }
+    .box-1, .box-2, .box-3, .box-4, .portfolio-card{
+        padding: 12px;
+    }
+    .image-content-box-2{
+        flex-direction: column;
+    }
+    .box-2 img{
+        width: 100%;
+    }
+}
+
+/* Kurangi gerakan animasi untuk pengguna yang memilih reduced motion. */
+@media (prefers-reduced-motion: reduce){
+    .media-loader-spinner{
+        animation-duration: 1.8s;
+    }
+}
