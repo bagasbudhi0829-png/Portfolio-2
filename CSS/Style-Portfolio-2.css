@@ -558,6 +558,9 @@ html{
 
 /* Tablet: susun About dalam dua kolom; konten panjang dapat digulir. */
 @media (min-width: 768px) and (max-width: 1023px){
+    #about, #service, #portfolio{
+        width: calc(100% - 24px);
+    }
     #nav-bar{
         grid-template-columns: 1fr 1fr;
     }
@@ -649,21 +652,39 @@ html{
         padding: 14px;
     }
     .box-service{
-        width: calc(50% - 20px);
+        width: calc(50% - 16px);
     }
     .portfolio-container{
-        max-height: 490px;
+        max-height: 620px;
         padding: 12px;
     }
     .portfolio-card{
         width: 100%;
         height: auto;
         padding: 14px;
+        display: grid;
+        grid-template-columns: minmax(190px, 38%) minmax(0, 62%);
+        column-gap: 12px;
+        row-gap: 10px;
+    }
+    .image-portfolio{
+        width: 100%;
+        align-self: start;
     }
     .image-portfolio img{
         width: 100%;
         height: auto;
         aspect-ratio: 334 / 187;
+    }
+    .portfolio-content,
+    .portfolio-description{
+        width: 100%;
+    }
+    .portfolio-description{
+        grid-column: 1 / -1;
+        padding: 12px;
+        border-radius: 10px;
+        background-color: rgba(255, 245, 202, 0.08);
     }
     .link-portfolio{
         display: inline-block;
@@ -679,6 +700,51 @@ html{
     }
     .footer-contacts, .footer-content{
         width: 100%;
+    }
+}
+
+/* Tablet portrait sempit: satu kolom agar teks About tetap terbaca. */
+@media (min-width: 768px) and (max-width: 850px){
+    .about-container{
+        grid-template-columns: 1fr;
+    }
+    .box-1{
+        align-items: center;
+        gap: 16px;
+        padding: 18px;
+    }
+    .box-1 .box-about-1{
+        flex-basis: 110px;
+        width: 110px;
+        height: 110px;
+        margin: 0;
+    }
+    .box-1 .box-about-2 h3{
+        font-size: 24px;
+    }
+    .box-2{
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: 14px;
+        align-items: start;
+        padding: 18px;
+    }
+    .box-2 .image-content-box-2{
+        align-items: flex-start;
+    }
+    .box-2 img{
+        height: 90px;
+        aspect-ratio: auto;
+    }
+    .box-3{
+        padding: 18px;
+    }
+    .box-3 .about-html, .box-3 .about-css{
+        width: calc(50% - 8px);
+        margin: 4px;
+    }
+    .box-3 h3, .box-4 h3{
+        font-size: 24px;
     }
 }
 
