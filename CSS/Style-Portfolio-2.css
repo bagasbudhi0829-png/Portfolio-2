@@ -964,6 +964,10 @@ html{
     .portfolio-description .mobile-expandable{
         max-height: 84px;
     }
+    .portfolio-content .mobile-expandable.is-expanded,
+    .portfolio-description .mobile-expandable.is-expanded{
+        max-height: none;
+    }
     .portfolio-content h3, .portfolio-description h3{
         font-size: 20px;
     }
