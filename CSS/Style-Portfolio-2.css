@@ -19,8 +19,9 @@ body{
 .read-more-button{
     display: none;
 }
+/* Loading css untuk sementara ini sedang dinonaktifkan */
 /* Lapisan loading menutupi halaman selama media sedang disiapkan. */
-.media-loader{
+/* .media-loader{
     position: fixed;
     inset: 0;
     z-index: 1000;
@@ -52,7 +53,7 @@ body{
 }
 @keyframes media-loader-spin{
     to{ transform: rotate(360deg); }
-}
+} */
 /* Pengaturan tipografi dasar dan navigasi halus ke bagian halaman. */
 html{
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
