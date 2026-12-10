@@ -812,7 +812,8 @@ html{
         min-height: 620px;
         height: auto;
         padding: 35px 16px;
-        background-attachment: scroll;
+        background-size: cover;
+        background-attachment: fixed;
     }
     .sambutan{
         width: 100%;
