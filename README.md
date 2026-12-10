@@ -1,1 +1,1 @@
-Ini adalah Repository untuk percobaan website Portfolio kedua saya.
+Ini adalah Repository untuk website Portfolio kedua saya sebagai pengembang web pemula. Repository ini berisi website Landing Page pertama saya yang dibuat menggunakan HTML, CSS, Javascript dengan tampilan dominan biru baja dan warna teks kuning pastel lembut yang memberikan kesan tenang, ramah, personal, namun tetap terlihat bersih✨👌.
